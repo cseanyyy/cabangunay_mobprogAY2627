@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class _PostData {
   final String userName;
@@ -7,8 +7,8 @@ class _PostData {
   final int numOfLikes;
   final String date;
   final bool hasImage;
-  final String? avatarPath;
-  final String? postImagePath;
+  final String avatarPath;
+  final String postImagePath;
 
   const _PostData({
     required this.userName,
@@ -16,8 +16,8 @@ class _PostData {
     required this.numOfLikes,
     required this.date,
     this.hasImage = false,
-    this.avatarPath,
-    this.postImagePath,
+    this.avatarPath = '',
+    this.postImagePath = '',
   });
 }
 
@@ -50,6 +50,7 @@ class NewsFeedScreen extends StatelessWidget {
       date: 'November 18',
       hasImage: false,
       avatarPath: 'assets/images/devin.jpg',
+      postImagePath: '',
     ),
     _PostData(
       userName: 'James Harden',
@@ -76,6 +77,7 @@ class NewsFeedScreen extends StatelessWidget {
       date: 'November 21',
       hasImage: false,
       avatarPath: 'assets/images/victor.jpg',
+      postImagePath: '',
     ),
     _PostData(
       userName: 'Giannis Antetokounmpo',
@@ -93,6 +95,7 @@ class NewsFeedScreen extends StatelessWidget {
       date: 'November 23',
       hasImage: false,
       avatarPath: 'assets/images/luka.jpg',
+      postImagePath: '',
     ),
     _PostData(
       userName: 'Shai Gilgeous-Alexander',
@@ -110,6 +113,7 @@ class NewsFeedScreen extends StatelessWidget {
       date: 'November 25',
       hasImage: false,
       avatarPath: 'assets/images/nikola.jpg',
+      postImagePath: '',
     ),
   ];
 
@@ -119,14 +123,14 @@ class NewsFeedScreen extends StatelessWidget {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
+        return PostCard(
           userName: post.userName,
           postContent: post.postContent,
           numOfLikes: post.numOfLikes,
           date: post.date,
           hasImage: post.hasImage,
-          avatarPath: post.avatarPath,
-          postImagePath: post.postImagePath,
+          profileImageUrl: post.avatarPath,
+          imageUrl: post.postImagePath,
         );
       },
     );
