@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart';
+import '../screens/profile_screen.dart';
 import '../widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -19,7 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<String> _appBarTitles = [
     'BOJIRO',
     'Notifications',
-    'Profile',
+    'BOJIRO',
   ];
 
   @override
@@ -38,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
           text: _appBarTitles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
           color: FB_PRIMARY,
-          fontFamily: _selectedIndex == 0 ? 'Klavika' : 'sans-serif',
+          fontFamily: 'Klavika',
         ),
       ),
       body: PageView(
@@ -46,27 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsFeedScreen(),
           NotificationScreen(),
-          Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CircleAvatar(
-                  radius: 45,
-                  backgroundImage: AssetImage('assets/images/jane.jpg'),
-                ),
-                SizedBox(height: 12),
-                Text(
-                  'Csean Cabangunay',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-                SizedBox(height: 4),
-                Text(
-                  'BSIT-MWA | NU Manila',
-                  style: TextStyle(color: Colors.grey),
-                ),
-              ],
-            ),
-          ),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
