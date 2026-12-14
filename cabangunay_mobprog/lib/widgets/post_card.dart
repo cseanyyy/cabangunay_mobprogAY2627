@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
 
 class PostCard extends StatefulWidget {
@@ -99,6 +100,26 @@ class _PostCardState extends State<PostCard> {
     );
   }
 
+  void _openDetailScreen(
+    BuildContext context, {
+    required String resolvedMedia,
+    required String resolvedAvatar,
+  }) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailScreen(
+          userName: widget.userName,
+          postContent: widget.postContent,
+          date: widget.date,
+          numOfLikes: _likes,
+          imageUrl: resolvedMedia,
+          profileImageUrl: resolvedAvatar,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final String? resolvedAvatar = (widget.profileImageUrl != null &&
@@ -117,7 +138,9 @@ class _PostCardState extends State<PostCard> {
             : null;
 
     final bool shouldShowMedia =
-        (widget.hasImage || (widget.imageUrl != null && widget.imageUrl!.trim().isNotEmpty)) &&
+        (widget.hasImage ||
+                (widget.imageUrl != null &&
+                    widget.imageUrl!.trim().isNotEmpty)) &&
             candidateMedia != null;
 
     final ImageProvider? avatarProvider = _resolveImageProvider(resolvedAvatar);
@@ -131,62 +154,75 @@ class _PostCardState extends State<PostCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                CircleAvatar(
-                  radius: 20.r,
-                  backgroundColor: FB_SECONDARY,
-                  backgroundImage: avatarProvider,
-                  onBackgroundImageError:
-                      avatarProvider != null ? (_, __) {} : null,
-                  child: avatarProvider == null
-                      ? const Icon(Icons.person, color: FB_TEXT_COLOR_WHITE)
-                      : null,
-                ),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            InkWell(
+              onTap: () => _openDetailScreen(
+                context,
+                resolvedMedia: shouldShowMedia ? candidateMedia : '',
+                resolvedAvatar: resolvedAvatar ?? '',
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
                     children: [
-                      CustomText(
-                        text: widget.userName,
-                        fontSize: 15.sp,
-                        fontWeight: FontWeight.bold,
-                        color: FB_DARK_PRIMARY,
-                        fontFamily: 'sans-serif',
+                      CircleAvatar(
+                        radius: 20.r,
+                        backgroundColor: FB_SECONDARY,
+                        backgroundImage: avatarProvider,
+                        onBackgroundImageError:
+                            avatarProvider != null ? (_, __) {} : null,
+                        child: avatarProvider == null
+                            ? const Icon(Icons.person,
+                                color: FB_TEXT_COLOR_WHITE)
+                            : null,
                       ),
-                      CustomText(
-                        text: widget.date,
-                        fontSize: 12.sp,
-                        color: Colors.grey.shade600,
-                        fontFamily: 'sans-serif',
+                      SizedBox(width: 10.w),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CustomText(
+                              text: widget.userName,
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.bold,
+                              color: FB_DARK_PRIMARY,
+                              fontFamily: 'sans-serif',
+                            ),
+                            CustomText(
+                              text: widget.date,
+                              fontSize: 12.sp,
+                              color: Colors.grey.shade600,
+                              fontFamily: 'sans-serif',
+                            ),
+                          ],
+                        ),
                       ),
+                      Icon(Icons.more_horiz, color: Colors.grey.shade700),
                     ],
                   ),
-                ),
-                Icon(Icons.more_horiz, color: Colors.grey.shade700),
-              ],
-            ),
-            SizedBox(height: 10.h),
-            CustomText(
-              text: widget.postContent,
-              fontSize: 14.sp,
-              color: Colors.black87,
-              fontFamily: 'sans-serif',
-            ),
-            if (shouldShowMedia) ...[
-              SizedBox(height: 10.h),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8.r),
-                child: _buildPostMedia(candidateMedia),
+                  SizedBox(height: 10.h),
+                  CustomText(
+                    text: widget.postContent,
+                    fontSize: 14.sp,
+                    color: Colors.black87,
+                    fontFamily: 'sans-serif',
+                  ),
+                  if (shouldShowMedia) ...[
+                    SizedBox(height: 10.h),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8.r),
+                      child: _buildPostMedia(candidateMedia),
+                    ),
+                  ],
+                  SizedBox(height: 10.h),
+                  CustomText(
+                    text: '$_likes likes',
+                    fontSize: 12.sp,
+                    color: Colors.grey.shade700,
+                    fontFamily: 'sans-serif',
+                  ),
+                ],
               ),
-            ],
-            SizedBox(height: 10.h),
-            CustomText(
-              text: '$_likes likes',
-              fontSize: 12.sp,
-              color: Colors.grey.shade700,
-              fontFamily: 'sans-serif',
             ),
             const Divider(height: 16),
             Row(

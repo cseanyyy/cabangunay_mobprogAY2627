@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
 
 class CustomInformation extends StatelessWidget {
@@ -8,7 +9,10 @@ class CustomInformation extends StatelessWidget {
   final String post;
   final String description;
   final String? imageUrl;
-  final Widget? icon;
+  final String? profileImageUrl;
+  final String date;
+  final int numOfLikes;
+  final bool atProfile;
 
   const CustomInformation({
     super.key,
@@ -16,7 +20,10 @@ class CustomInformation extends StatelessWidget {
     required this.post,
     required this.description,
     this.imageUrl,
-    this.icon,
+    this.profileImageUrl,
+    this.date = 'December 2026',
+    this.numOfLikes = 0,
+    this.atProfile = false,
   });
 
   bool _isNetworkPath(String path) {
@@ -38,15 +45,28 @@ class CustomInformation extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
-      child: Row(
-        children: [
-          if (icon != null)
-            SizedBox(
-              width: ScreenUtil().setSp(50),
-              height: ScreenUtil().setSp(50),
-              child: Center(child: icon),
-            )
-          else
+      child: InkWell(
+        onTap: () {
+          if (atProfile) {
+            debugPrint('Viewing profile item: $name');
+          } else {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DetailScreen(
+                  userName: name,
+                  postContent: description,
+                  date: date,
+                  numOfLikes: numOfLikes,
+                  imageUrl: imageUrl ?? '',
+                  profileImageUrl: profileImageUrl ?? imageUrl ?? '',
+                ),
+              ),
+            );
+          }
+        },
+        child: Row(
+          children: [
             CircleAvatar(
               radius: ScreenUtil().setSp(25),
               backgroundColor: FB_SECONDARY,
@@ -61,36 +81,44 @@ class CustomInformation extends StatelessWidget {
                     )
                   : null,
             ),
-          SizedBox(width: ScreenUtil().setWidth(10)),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomText(
-                  text: name,
-                  fontSize: ScreenUtil().setSp(20),
-                  color: Colors.black,
-                  fontWeight: FontWeight.w800,
-                  fontFamily: 'sans-serif',
-                ),
-                CustomText(
-                  text: 'Posted: $post',
-                  fontSize: ScreenUtil().setSp(13),
-                  color: Colors.black,
-                  fontFamily: 'sans-serif',
-                ),
-                CustomText(
-                  text: description,
-                  fontSize: ScreenUtil().setSp(12),
-                  color: Colors.black,
-                  fontStyle: FontStyle.italic,
-                  fontFamily: 'sans-serif',
-                ),
-              ],
+            SizedBox(width: ScreenUtil().setWidth(10)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(
+                    text: name,
+                    fontSize: ScreenUtil().setSp(20),
+                    color: Colors.black,
+                    fontWeight: FontWeight.w800,
+                    fontFamily: 'sans-serif',
+                  ),
+                  CustomText(
+                    text: 'Posted: $post',
+                    fontSize: ScreenUtil().setSp(13),
+                    color: Colors.black,
+                    fontFamily: 'sans-serif',
+                  ),
+                  CustomText(
+                    text: description,
+                    fontSize: ScreenUtil().setSp(12),
+                    color: Colors.black,
+                    fontStyle: FontStyle.italic,
+                    fontFamily: 'sans-serif',
+                  ),
+                  SizedBox(height: ScreenUtil().setHeight(5)),
+                  CustomText(
+                    text: date,
+                    fontSize: ScreenUtil().setSp(12),
+                    color: Colors.grey.shade400,
+                    fontFamily: 'sans-serif',
+                  ),
+                ],
+              ),
             ),
-          ),
-          const Icon(Icons.more_horiz),
-        ],
+            const Icon(Icons.more_horiz),
+          ],
+        ),
       ),
     );
   }
