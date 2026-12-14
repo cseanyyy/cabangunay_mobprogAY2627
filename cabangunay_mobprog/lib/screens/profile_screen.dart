@@ -249,38 +249,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _aboutTab() {
     return Column(
-      children: [
+      children: const [
         CustomInformation(
           name: 'School',
           post: 'BSIT-MWA at National University Manila',
           description: 'College of Computing and Information Technologies',
-          icon: Icon(
-            Icons.school,
-            size: 32.sp,
-            color: FB_PRIMARY,
-          ),
+          atProfile: true,
         ),
-        const Divider(height: 1),
+        Divider(height: 1),
         CustomInformation(
           name: 'Location',
           post: 'Pasig City',
           description: 'Metro Manila, Philippines',
-          icon: Icon(
-            Icons.location_on,
-            size: 32.sp,
-            color: FB_PRIMARY,
-          ),
+          atProfile: true,
         ),
-        const Divider(height: 1),
+        Divider(height: 1),
         CustomInformation(
           name: 'Instagram',
           post: '@wyd.csean',
           description: 'Social handle',
-          icon: Icon(
-            Icons.camera_alt,
-            size: 32.sp,
-            color: FB_PRIMARY,
-          ),
+          atProfile: true,
         ),
       ],
     );
